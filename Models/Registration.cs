@@ -7,7 +7,7 @@ public class Registration
 
 		[Required(ErrorMessage = "First Name is required")]
 		public string FirstName { get; set; } = "";
-
+    [RegularExpression(@"^[a-zA-Z]+$", ErrorMessage = "First Name must only contain letters.")]
         [Required]
         [Range(16,120, ErrorMessage = "Age must be between 16 and 120")]
         public int Age { get; set; }
