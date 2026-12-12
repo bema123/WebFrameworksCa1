@@ -28,3 +28,18 @@
     <input type="submit" value="Register for workshop"/>
 </form> 
 <h3>@Model.Message</h3>
+<h2>Saved Registrations</h2>
+
+@if (Model.SavedInfo.Count()>0)
+{
+    <ul>
+        @foreach (var registration in Model.SavedInfo)
+        {
+            <li>@registration</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No registrations yet.</p>
+}
