@@ -18,7 +18,7 @@ public class IndexModel : PageModel
 	public void OnPost()
 	{
 		ReadSavedInfo();
-        string name = Request.Form["fname"];
+        string name = Request.Form["fname"].ToString().Trim();
 		string ageCheck = Request.Form["age"];
 		string workshop = Request.Form["workshop"];
 		string requiresLaptopCheck = Request.Form["requiresLaptop"];
@@ -29,6 +29,16 @@ public class IndexModel : PageModel
 			return;
 
 		}
+
+		foreach (char c in name)
+        {
+            if (!char.IsLetter(c) &&  c != ' ' && c != '-' && c != '\'')
+            {
+                Message = "First Name can only contain letters with hyphens and apostrophes";
+                return;
+            }
+        }
+
 		if (!int.TryParse(ageCheck,out int age))
 		{
 			Message = "please enter a valid age";
@@ -81,7 +91,7 @@ public class IndexModel : PageModel
         }
         else
         {
-            SavedInfo = "No registrations found.";
+            SavedInfo = "";
         }
     }
 }
